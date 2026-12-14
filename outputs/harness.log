@@ -1,0 +1,76 @@
+date_utc: 2026-12-14T01:41:28Z
+platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.39
+machine: x86_64
+python: 3.12.3
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+liboqs_build: present
+compile_cmd: cc -O3 -Wall -Wextra -I<liboqs>/include mlkem_harness.c <liboqs>/lib/liboqs.a -lcrypto -lm -o mlkem_harness
+liboqs_version: 0.16.0
+tamper_trials_per_position_mask: 100
+parameter_set: ML-KEM-512
+sizes_bytes: public_key=800 secret_key=1632 ciphertext=768 shared_secret_bytes=32
+sizes_match_fips203: YES
+valid_baseline: trials=200 status_success=200 agree=200
+tampered_ciphertext: trials=1200 status_success=1200 diverged=1200 deterministic_repeat=1200
+tampered_secret_diff_bytes: mean=31.863 min=30 max=32 of=32
+constant_ciphertext_zero: trials=50 status_success=50 diverged=50 deterministic_repeat=50
+constant_ciphertext_ff: trials=50 status_success=50 diverged=50 deterministic_repeat=50
+wrong_key: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+malformed_dk_dk_pke: position_byte=0 trials=50 status_success=50 diverged=50
+malformed_dk_ek: position_byte=768 trials=50 status_success=0 diverged=50
+malformed_dk_h_ek: position_byte=1568 trials=50 status_success=0 diverged=50
+malformed_dk_z: position_byte=1631 trials=50 status_success=50 diverged=0
+malformed_dk_all_zero: trials=50 status_success=0 diverged=50
+malformed_ek_bitflip: trials=100 encaps_success=99 decaps_diverged=99
+malformed_ek_all_zero: trials=50 encaps_success=50 decaps_diverged=50
+length_gate: cases=15 rejected_before_library=15 exact_length_accepted=YES
+derand_identical: pk=YES ct=YES ss=YES decaps_agrees=YES
+TIMING set=ML-KEM-512 op=decaps_valid samples=3000 median_ns=12028 p95_ns=13200 min_ns=11868 max_ns=153210 mean_ns=12925
+TIMING set=ML-KEM-512 op=decaps_tampered samples=3000 median_ns=12028 p95_ns=13320 min_ns=11878 max_ns=180791 mean_ns=12932
+TIMING set=ML-KEM-512 op=decaps_median_ratio_tampered_over_valid ratio=1.000
+set_verdict: OK
+parameter_set: ML-KEM-768
+sizes_bytes: public_key=1184 secret_key=2400 ciphertext=1088 shared_secret_bytes=32
+sizes_match_fips203: YES
+valid_baseline: trials=200 status_success=200 agree=200
+tampered_ciphertext: trials=1200 status_success=1200 diverged=1200 deterministic_repeat=1200
+tampered_secret_diff_bytes: mean=31.868 min=30 max=32 of=32
+constant_ciphertext_zero: trials=50 status_success=50 diverged=50 deterministic_repeat=50
+constant_ciphertext_ff: trials=50 status_success=50 diverged=50 deterministic_repeat=50
+wrong_key: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+malformed_dk_dk_pke: position_byte=0 trials=50 status_success=50 diverged=50
+malformed_dk_ek: position_byte=1152 trials=50 status_success=0 diverged=50
+malformed_dk_h_ek: position_byte=2336 trials=50 status_success=0 diverged=50
+malformed_dk_z: position_byte=2399 trials=50 status_success=50 diverged=0
+malformed_dk_all_zero: trials=50 status_success=0 diverged=50
+malformed_ek_bitflip: trials=100 encaps_success=98 decaps_diverged=98
+malformed_ek_all_zero: trials=50 encaps_success=50 decaps_diverged=50
+length_gate: cases=15 rejected_before_library=15 exact_length_accepted=YES
+derand_identical: pk=YES ct=YES ss=YES decaps_agrees=YES
+TIMING set=ML-KEM-768 op=decaps_valid samples=3000 median_ns=19259 p95_ns=22964 min_ns=19048 max_ns=167141 mean_ns=20354
+TIMING set=ML-KEM-768 op=decaps_tampered samples=3000 median_ns=19258 p95_ns=22754 min_ns=19029 max_ns=189113 mean_ns=20200
+TIMING set=ML-KEM-768 op=decaps_median_ratio_tampered_over_valid ratio=1.000
+set_verdict: OK
+parameter_set: ML-KEM-1024
+sizes_bytes: public_key=1568 secret_key=3168 ciphertext=1568 shared_secret_bytes=32
+sizes_match_fips203: YES
+valid_baseline: trials=200 status_success=200 agree=200
+tampered_ciphertext: trials=1200 status_success=1200 diverged=1200 deterministic_repeat=1200
+tampered_secret_diff_bytes: mean=31.872 min=30 max=32 of=32
+constant_ciphertext_zero: trials=50 status_success=50 diverged=50 deterministic_repeat=50
+constant_ciphertext_ff: trials=50 status_success=50 diverged=50 deterministic_repeat=50
+wrong_key: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+malformed_dk_dk_pke: position_byte=0 trials=50 status_success=50 diverged=50
+malformed_dk_ek: position_byte=1536 trials=50 status_success=0 diverged=50
+malformed_dk_h_ek: position_byte=3104 trials=50 status_success=0 diverged=50
+malformed_dk_z: position_byte=3167 trials=50 status_success=50 diverged=0
+malformed_dk_all_zero: trials=50 status_success=0 diverged=50
+malformed_ek_bitflip: trials=100 encaps_success=98 decaps_diverged=98
+malformed_ek_all_zero: trials=50 encaps_success=50 decaps_diverged=50
+length_gate: cases=15 rejected_before_library=15 exact_length_accepted=YES
+derand_identical: pk=YES ct=YES ss=YES decaps_agrees=YES
+TIMING set=ML-KEM-1024 op=decaps_valid samples=3000 median_ns=25098 p95_ns=34021 min_ns=24847 max_ns=1477133 mean_ns=26850
+TIMING set=ML-KEM-1024 op=decaps_tampered samples=3000 median_ns=25107 p95_ns=33901 min_ns=24847 max_ns=162434 mean_ns=26110
+TIMING set=ML-KEM-1024 op=decaps_median_ratio_tampered_over_valid ratio=1.000
+set_verdict: OK
+ALL_CHECKS: OK

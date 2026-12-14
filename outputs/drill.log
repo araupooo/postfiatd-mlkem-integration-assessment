@@ -1,0 +1,32 @@
+date_utc: 2026-12-14T01:41:31Z
+platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.39
+machine: x86_64
+python: 3.12.3
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+liboqs_build: present
+compile_cmd: cc -O3 -Wall -Wextra -I<liboqs>/include hybrid_kex.c <liboqs>/lib/liboqs.a -lcrypto -lm -o hybrid_kex
+liboqs_version: 0.16.0
+suite: x25519+ml-kem-768/hkdf-sha256/v1
+sizes_bytes: mlkem_ek=1184 mlkem_dk=2400 mlkem_ct=1088 x25519_pk=32 combined_key=32
+PASS setup_keypairs_and_encaps
+PASS x25519_agree
+PASS mlkem_agree
+PASS hybrid_agree_and_confirm
+PASS tamper_mlkem_ct_rejected_by_confirmation
+PASS tamper_x25519_pk_rejected_by_confirmation
+PASS wrong_mlkem_dk_key_mismatch
+PASS downgrade_classical_only_rejected
+PASS downgrade_pq_only_rejected
+PASS downgrade_older_version_rejected
+PASS exact_suite_accepted
+PASS transcript_binding_changes_key
+PASS all_zero_x25519_pk_rejected
+PASS length_gate_truncated_ct
+PASS length_gate_truncated_ek
+PASS replay_same_transcript_detectable
+PASS fresh_encaps_randomized
+TIMING op=mlkem768_encaps samples=2000 median_ns=15964 p95_ns=16926
+TIMING op=x25519_derive samples=2000 median_ns=62093 p95_ns=72819
+TIMING op=hybrid_initiator_total samples=2000 median_ns=91287 p95_ns=104336
+DRILL_SUMMARY pass=17 fail=0
+DRILL: OK
