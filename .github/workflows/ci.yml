@@ -1,0 +1,56 @@
+name: mlkem-integration-assessment
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify full SHA-256 manifest (stdlib only)
+        run: python3 scripts/verify_digests.py
+      - name: Inventory pinned postfiatd (byte-identical diff)
+        run: |
+          git init -q /tmp/postfiatd
+          git -C /tmp/postfiatd remote add origin https://github.com/postfiatorg/postfiatd.git
+          git -C /tmp/postfiatd fetch -q --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
+          git -C /tmp/postfiatd checkout -q FETCH_HEAD
+          python3 scripts/inventory.py /tmp/postfiatd > /tmp/inventory-ci.log
+          diff outputs/inventory.log /tmp/inventory-ci.log
+      - name: Build pinned liboqs 0.16.0 (minimal KEM build)
+        run: |
+          git clone -q --depth 1 --branch 0.16.0 \
+            https://github.com/open-quantum-safe/liboqs scripts/vendor/liboqs
+          test "$(git -C scripts/vendor/liboqs rev-parse HEAD)" = \
+            "5a1a854b0dc9f2141bdc771c555ee60c37950183"
+          cmake -S scripts/vendor/liboqs -B scripts/vendor/liboqs/build \
+            -DOQS_MINIMAL_BUILD="KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024" \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build scripts/vendor/liboqs/build -j4
+      - name: Harness smoke run (deterministic verdicts; TIMING not diffed)
+        run: |
+          python3 scripts/run_harness.py 10 > /tmp/harness-ci.log
+          grep -q "ALL_CHECKS: OK" /tmp/harness-ci.log
+          test "$(grep -c 'set_verdict: OK' /tmp/harness-ci.log)" = "3"
+          test "$(grep -c 'tampered_ciphertext: trials=120 status_success=120 diverged=120 deterministic_repeat=120' /tmp/harness-ci.log)" = "3"
+          test "$(grep -c 'length_gate: cases=15 rejected_before_library=15' /tmp/harness-ci.log)" = "3"
+          grep -q "sizes_bytes: public_key=1184 secret_key=2400 ciphertext=1088" /tmp/harness-ci.log
+      - name: Hybrid KEX drill (deterministic verdicts; TIMING not diffed)
+        run: |
+          python3 scripts/run_drill.py > /tmp/drill-ci.log
+          grep -q "DRILL_SUMMARY pass=17 fail=0" /tmp/drill-ci.log
+          grep -q "PASS hybrid_agree_and_confirm" /tmp/drill-ci.log
+          grep -q "PASS downgrade_classical_only_rejected" /tmp/drill-ci.log
+          grep -q "PASS tamper_mlkem_ct_rejected_by_confirmation" /tmp/drill-ci.log
+          grep -q "DRILL: OK" /tmp/drill-ci.log
+      - name: UNMEASURED path stays honest without liboqs
+        run: |
+          mv scripts/vendor/liboqs/build /tmp/liboqs-build-bak
+          set +e
+          LIBOQS_DIR=/nonexistent HOME=/tmp/nohome python3 scripts/run_harness.py 10 > /tmp/unmeasured.log 2>&1
+          code=$?
+          LIBOQS_DIR=/nonexistent HOME=/tmp/nohome python3 scripts/run_drill.py > /tmp/unmeasured-drill.log 2>&1
+          code2=$?
+          set -e
+          test "$code" = "2"
+          test "$code2" = "2"
+          grep -q "UNMEASURED" /tmp/unmeasured.log
+          grep -q "UNMEASURED" /tmp/unmeasured-drill.log
