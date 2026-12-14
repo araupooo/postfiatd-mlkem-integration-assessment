@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "claims": 16,
+    "findings": 6,
+    "liboqs_term_hits": 0,
+    "mlkem_term_hits": 0,
+    "parameter_sets": 3
+  },
+  "drill_summary": "DRILL_SUMMARY pass=17 fail=0",
+  "files_in_sha256sums": 18,
+  "harness_summary": "ALL_CHECKS: OK (x2 runs)",
+  "liboqs_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+  "liboqs_version": "0.16.0",
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "primary_digest": "ad07b983f1c190ea4a5dd28fbfefebf9d369a675c284b6f02a12bf8879eff23d",
+  "primary_digest_definition": "sha256(SHA256SUMS file)",
+  "upstream": "https://github.com/postfiatorg/postfiatd.git"
+}
